@@ -1,37 +1,31 @@
-# Svoe
+# Svoe: personal website course
 
 A course where students build and publish a personal website with Codex, GitHub Pages and Firebase.
-The course itself is the slide site in `index.html` (Ukrainian). Open it in a browser.
+The course itself is the slide site in `index.html` (Ukrainian), published at
+https://svoeit.space/course-personal-website/
 
-## Folders
+## Repositories
 
-| Path | What it is | Where it goes on GitHub |
-|---|---|---|
-| `index.html`, `assets/`, `.github/` | course site | `svoe-it-space/course` |
-| `template/` | student starter site | `svoe-it-space/template`, marked as template repository |
-| `org-workflows/` | shared checks and publishing | `svoe-it-space/workflows`, public |
+| Repository | What it is |
+|---|---|
+| [course-personal-website](https://github.com/svoe-it-space/course-personal-website) | this course |
+| [template-personal-website](https://github.com/svoe-it-space/template-personal-website) | starter site students copy, as many times as they like |
+| [workflows](https://github.com/svoe-it-space/workflows) | shared checks and publishing for every site |
+| [svoe-it-space.github.io](https://github.com/svoe-it-space/svoe-it-space.github.io) | home page at svoeit.space, lists the courses |
 
-The organization is [svoe-it-space](https://github.com/svoe-it-space).
+A new course is one more `course-...` repository plus a link on the home page.
 
-## Organizer setup, once
+## Organizer setup
 
-1. Create the `template` and `workflows` repositories above, both public.
-2. Buy the course domain. In organization settings, **Pages**, verify it (TXT record).
-3. Course site: in its repository set **Settings, Pages, Source: GitHub Actions** and the course domain.
-4. Point the course domain at GitHub. For an apex domain: `A` records for `@` to
-   185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, plus
-   `CNAME www svoe-it-space.github.io`. Then turn on **Enforce HTTPS**. If the first publish
-   failed, run "Publish the course site" again from the Actions tab.
-5. Allow members to create public repositories.
-6. Approve the Codex / ChatGPT GitHub app for the organization if students use it from the web.
+- DNS (done): `CNAME @` and `CNAME *` point to `svoe-it-space.github.io`.
+- **Verify the domain**: organization Settings, Pages, Add a domain, then add the TXT record. With a
+  `*` DNS record this is what stops other GitHub users from claiming `anything.svoeit.space`.
+- Invite each student to the organization. Keep them in it so they can create more sites.
+- Keep the base repository permission at **Read**, so members cannot change each other's sites or
+  the shared workflows.
+- Approve the Codex / ChatGPT GitHub app if students use Codex from the web.
 
-## Per student
-
-1. Invite them to the organization.
-2. Add a DNS record: `CNAME  <nickname>  svoe-it-space.github.io`. Do not use a `*` record.
-3. Check that they added the subdomain in their repository's Pages settings and turned on
-   **Enforce HTTPS**.
-4. After the course, if they ask, transfer their repository to their own account.
+No per-student DNS work is needed. Any member can take any free subdomain, first come, first served.
 
 ## SEO
 

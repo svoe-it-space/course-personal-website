@@ -3,22 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Svoe: курс зі створення власного сайту з Codex</title>
-  <meta name="description" content="Курс для тих, хто не програмує: зробіть із Codex власний сайт, опублікуйте його на GitHub і додайте форму, щоб вам могли написати.">
+  <title>Курс «Власний сайт» з ChatGPT і Codex | Svoe</title>
+  <meta name="description" content="Практичний курс українською: створіть особистий сайт без програмування з ChatGPT Pro і Codex, опублікуйте його на GitHub Pages та додайте контактну форму.">
   <link rel="canonical" href="__SITE_URL__/">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#fffaf2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Svoe">
   <meta property="og:locale" content="uk_UA">
   <meta property="og:title" content="Власний сайт, який справді ваш">
-  <meta property="og:description" content="Курс Svoe: від плану до власного сайту в інтернеті. Програмувати не треба.">
+  <meta property="og:description" content="Практичний курс українською зі створення особистого сайту з ChatGPT Pro та Codex. Від першого запиту до публікації.">
   <meta property="og:url" content="__SITE_URL__/">
   <meta property="og:image" content="__SITE_URL__/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Svoe: власний сайт, який справді ваш">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="twitter:title" content="Власний сайт з ChatGPT та Codex | Svoe">
+  <meta name="twitter:description" content="Створіть і опублікуйте власний сайт без програмування. Практичний курс українською.">
+  <meta name="twitter:image" content="__SITE_URL__/assets/og.png">
+  <meta name="twitter:image:alt" content="Помаранчева лисичка Svoe та курс Власний сайт">
+  <link rel="icon" href="assets/fox.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +34,9 @@
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "Svoe: курс зі створення власного сайту",
-  "description": "Створення особистого сайту з Codex, публікація на GitHub Pages і контактна форма на Firebase.",
+  "description": "Створення особистого сайту з ChatGPT Pro та Codex, публікація на GitHub Pages і контактна форма на Firebase.",
+  "image": "__SITE_URL__/assets/og.png",
+  "coursePrerequisites": "Підписка ChatGPT Pro, комп’ютер та акаунт GitHub",
   "inLanguage": "uk",
   "url": "__SITE_URL__/",
   "provider": {
@@ -43,7 +49,7 @@
 </head>
 <body class="ds">
   <header class="bar">
-    <a class="brand" href="#start">Svoe</a>
+    <a class="brand" href="#start"><img src="assets/fox.png" alt="" width="40" height="40"><span>Svoe</span></a>
     <button class="ds-btn ds-btn-outline ds-btn-sm" id="menu-open" type="button" aria-haspopup="dialog">Зміст</button>
   </header>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
@@ -51,21 +57,25 @@
   <main id="deck">
 
     <section class="slide cover" id="start" data-title="Початок">
-      <h1>Власний сайт, який справді ваш</h1>
-      <p class="lead">Програмувати не треба. Ви пишете звичайними словами, чого хочете, а Codex це робить.</p>
-      <p class="address">ваше-імʼя.svoeit.space</p>
-      <p><a class="ds-btn ds-btn-primary ds-btn-lg" href="#team">Почати курс</a></p>
+      <div class="cover-copy">
+        <p class="eyebrow">Практичний курс українською</p>
+        <h1>Власний сайт, який справді ваш</h1>
+        <p class="lead">Створіть і опублікуйте особистий сайт за допомогою ChatGPT Pro та Codex. Навіть якщо ніколи не програмували.</p>
+        <p class="address">ваше-імʼя.svoeit.space</p>
+        <p><a class="ds-btn ds-btn-primary ds-btn-lg" href="#team">Почати курс</a></p>
+      </div>
+      <img class="cover-art" src="assets/cover-illustration.jpg" alt="Лисичка Svoe створює сайт на ноутбуці" width="1200" height="900">
     </section>
 
     <section class="slide" id="team" data-title="Хто допоможе">
       <h2>Хто вам допоможе</h2>
       <div class="team">
         <figure>
-          <img src="assets/viktoria.jpg" alt="Вікторія Кшемінська" width="240" height="240">
+          <img src="assets/viktoria-portrait.jpg" alt="Вікторія Кшемінська" width="240" height="240">
           <figcaption><strong>Вікторія Кшемінська</strong>Менторка курсу</figcaption>
         </figure>
         <figure>
-          <img src="assets/denys.webp" alt="Денис Гончар" width="240" height="240">
+          <img src="assets/denys-portrait.jpg" alt="Денис Гончар" width="240" height="240">
           <figcaption><strong>Денис Гончар</strong>Технічна підтримка</figcaption>
         </figure>
       </div>
@@ -79,7 +89,7 @@
         <table class="ds-table">
           <thead><tr><th>Що</th><th>Навіщо</th><th>Скільки коштує</th></tr></thead>
           <tbody>
-            <tr><td>Codex у ChatGPT</td><td>робить сайт, коли ви просите</td><td>ChatGPT Plus, $20 на місяць</td></tr>
+            <tr><td>Codex у ChatGPT</td><td>робить сайт, коли ви просите</td><td><a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener noreferrer">ChatGPT Pro</a> (обовʼязково, ціна залежить від доступного тарифу)</td></tr>
             <tr><td>GitHub</td><td>тут лежить сайт, звідси його бачать люди</td><td>безкоштовно</td></tr>
             <tr><td>GitHub Desktop</td><td>програма, якою ви відправляєте зміни на GitHub</td><td>безкоштовно</td></tr>
             <tr><td>Firebase</td><td>приймає повідомлення від відвідувачів</td><td>безкоштовно (план Spark)</td></tr>
@@ -96,10 +106,10 @@
         <li>Прийде лист від GitHub із запрошенням. Натисніть кнопку <strong>Join</strong>. Якщо акаунта ще немає, GitHub запропонує створити: вкажіть ту саму пошту, придумайте пароль та імʼя користувача (його бачитимуть усі) і впишіть код, який прийде на пошту. Запрошення діє 7 днів.</li>
         <li>Увімкніть подвійний захист входу. Натисніть на своє фото вгорі праворуч, далі <strong>Settings</strong>, <strong>Password and authentication</strong>, <strong>Enable two-factor authentication</strong>. GitHub попросить застосунок із кодами на телефоні, наприклад Google Authenticator. Запасні коди збережіть.</li>
         <li>Там само в <strong>Settings</strong> відкрийте <strong>Emails</strong> і поставте галочку <strong>Keep my email addresses private</strong>, щоб вашу пошту не бачили сторонні.</li>
-        <li>Встановіть <a href="https://desktop.github.com">GitHub Desktop</a>, відкрийте його й натисніть <strong>Sign in to GitHub.com</strong>.</li>
-        <li>Оформіть ChatGPT Plus, встановіть <a href="https://chatgpt.com/download">застосунок ChatGPT для компʼютера</a> та увійдіть. Codex уже всередині: виберіть його в меню перемикання між ChatGPT і Codex.</li>
+        <li>Встановіть <a href="https://desktop.github.com" target="_blank" rel="noopener noreferrer">GitHub Desktop</a>, відкрийте його й натисніть <strong>Sign in to GitHub.com</strong>.</li>
+        <li>Оформіть <a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener noreferrer">ChatGPT Pro</a>, встановіть <a href="https://chatgpt.com/download" target="_blank" rel="noopener noreferrer">застосунок ChatGPT для компʼютера</a> та увійдіть. Відкрийте Codex у застосунку, щоб працювати з файлами вашого сайту. Якщо не бачите його, оновіть застосунок і перевірте, що ви ввійшли в акаунт із Pro. Довідка: <a href="https://developers.openai.com/codex/" target="_blank" rel="noopener noreferrer">Codex</a>.</li>
       </ol>
-      <p class="done">Готово, коли ви прийняли запрошення й увійшли в обидві програми.</p>
+      <p class="done">Готово, коли ви прийняли запрошення й увійшли в GitHub Desktop та ChatGPT з активною підпискою Pro.</p>
     </section>
 
     <section class="slide" id="github" data-title="Що таке GitHub">
@@ -127,7 +137,7 @@
     <section class="slide" id="publish" data-title="Створюємо сайт">
       <h2>Крок 2. Ваш сайт в інтернеті</h2>
       <ol>
-        <li>Відкрийте <a href="https://github.com/svoe-it-space/template-personal-website/generate">заготовку сайту</a>.</li>
+        <li>Відкрийте <a href="https://github.com/svoe-it-space/template-personal-website/generate" target="_blank" rel="noopener noreferrer">заготовку сайту</a>.</li>
         <li>У полі <strong>Owner</strong> виберіть <strong>svoe-it-space</strong>. У <strong>Repository name</strong> впишіть коротку назву латинськими літерами, наприклад <code>olena</code>. Вона стане вашою адресою.</li>
         <li>Залиште <strong>Public</strong> і натисніть <strong>Create repository</strong>.</li>
         <li>Угорі натисніть <strong>Settings</strong>, потім ліворуч <strong>Pages</strong>.</li>
@@ -172,7 +182,7 @@
       <h2>Якщо щось не так</h2>
       <h3>В Actions червоний хрестик</h3>
       <p>Попередня версія сайту й далі працює, тож поспішати нікуди. Натисніть на рядок із хрестиком, потім на червоний пункт. Виділіть текст помилки, скопіюйте й вставте в Codex разом із цим:</p>
-      <div class="prompt"><p>Мій сайт не оновився. Ось повідомлення про помилку: [вставте сюди]. Поясни простими словами, що сталося, і виправ.</p></div>
+      <div class="prompt"><p>Мій сайт не оновився. Ось повідомлення про помилку: [вставте сюди]. Поясни простими словами, що сталося, запропонуй план виправлення й перевір результат після зміни.</p></div>
       <h3>Хочу повернути як було</h3>
       <p>У GitHub Desktop відкрийте <strong>History</strong>, натисніть правою кнопкою на останню зміну, виберіть <strong>Revert changes in commit</strong>, а потім натисніть <strong>Push origin</strong>.</p>
       <h3>Змін не видно</h3>
@@ -180,9 +190,11 @@
       <p class="note">Бʼєтеся понад 15 хвилин? Напишіть Денису й додайте знімок екрана.</p>
     </section>
 
-    <section class="slide" id="codex" data-title="Як просити Codex">
-      <h2>Як просити Codex</h2>
-      <p>Пишіть йому українською, так само, як написали б знайомому. Просіть по одній зміні й кажіть, що саме і де має бути. Якщо відповідь незрозуміла, напишіть: «Поясни простіше».</p>
+    <section class="slide" id="codex" data-title="Як працювати з ChatGPT і Codex">
+      <h2>Як працювати з ChatGPT і Codex</h2>
+      <p>ChatGPT допоможе сформулювати ідею, написати тексти та створити ілюстрації. Codex працює безпосередньо з файлами вашого сайту: відкрийте папку сайту, щоб він міг бачити контекст і вносити зміни.</p>
+      <p>Пишіть йому українською, так само, як написали б знайомому. Описуйте мету, потрібні зміни, матеріали та критерії готовності. Для складного завдання спочатку попросіть план й підтвердьте його. Якщо відповідь незрозуміла, напишіть: «Поясни простіше».</p>
+      <p>Додайте знімок екрана, якщо пояснюєте дизайн або помилку. Перегляньте зміни та відкрийте сайт на компʼютері й телефоні. Надавайте доступ лише до папки сайту, а паролі, ключі та приватні документи у запити не вставляйте.</p>
       <p>Коли результат вам подобається, натисніть у GitHub Desktop <strong>Commit to main</strong> і <strong>Push origin</strong>. Без цього зміни залишаться тільки на вашому компʼютері. Так після кожного кроку.</p>
       <p>Наприклад:</p>
       <div class="prompt"><p>На головній сторінці під моїм імʼям додай три мої роботи з назвою та коротким описом. На телефоні вони мають стояти одна під одною.</p></div>
@@ -190,11 +202,11 @@
     </section>
 
     <section class="slide" id="plan" data-title="План сайту">
-      <h2>Крок 3. Спочатку план</h2>
+      <h2>Крок 3. Спочатку план</h2><img class="slide-art" src="assets/plan-illustration.jpg" alt="Лисичка планує структуру майбутнього сайту" width="1200" height="900" loading="lazy">
       <p class="lead">Візьміть аркуш і запишіть, для кого сайт, що людина має на ньому зробити і які розділи потрібні.</p>
       <p>Не знаєте, з чого почати? Відкрийте в Codex папку свого сайту, вставте цей текст і відповідайте на запитання.</p>
       <div class="prompt"><p>Я не програміст. Допоможи скласти план мого сайту: став мені по одному простому запитанню, а наприкінці запиши план у файл PLAN.md.</p></div>
-      <p class="done">Готово, коли план вам подобається.</p>
+      <p class="done">Готово, коли у PLAN.md є мета, аудиторія, розділи та одна головна дія для відвідувача.</p>
     </section>
 
     <section class="slide" id="privacy" data-title="Безпека">
@@ -227,14 +239,15 @@
       <h2>Крок 6. Вигляд сайту</h2>
       <p class="lead">Почніть просто: один яскравий колір, великий чіткий шрифт і багато вільного місця.</p>
       <div class="prompt"><p>Запропонуй 3 різні варіанти вигляду мого сайту й опиши кожен простими словами. Коли я виберу, зміни кольори та шрифти, а тексти залиш.</p></div>
-      <p>Якщо хочете більше готових стилів, додайте в Codex доповнення <a href="https://better-design.com/mcp/install/codex">Better Design</a>. Безкоштовно ним можна користуватися з обмеженнями, а курс проходиться й без нього.</p>
+      <p>Попросіть Codex показати сайт на ширині телефону й компʼютера та перевірити контраст тексту, читабельність кнопок і відступи. Після цього перегляньте результат самостійно.</p>
+      <p>Якщо хочете більше готових стилів, додайте в Codex доповнення <a href="https://better-design.com/mcp/install/codex" target="_blank" rel="noopener noreferrer">Better Design</a>. Безкоштовно ним можна користуватися з обмеженнями, а курс проходиться й без нього.</p>
     </section>
 
     <section class="slide" id="firebase" data-title="Форма для листів">
       <h2>Крок 7. Щоб вам могли написати</h2>
       <p class="lead">Ви додасте на сайт форму, а повідомлення з неї зберігатиме Firebase.</p>
       <ol>
-        <li>Відкрийте <a href="https://console.firebase.google.com">console.firebase.google.com</a>, увійдіть зі своїм Google-акаунтом і створіть проєкт. Нічого платного не вмикайте.</li>
+        <li>Відкрийте <a href="https://console.firebase.google.com" target="_blank" rel="noopener noreferrer">console.firebase.google.com</a>, увійдіть зі своїм Google-акаунтом і створіть проєкт. Нічого платного не вмикайте.</li>
         <li>У меню знайдіть <strong>Firestore Database</strong> і натисніть <strong>Create database</strong>. Виберіть місце в Європі та <strong>production mode</strong>.</li>
         <li>Натисніть на шестерню, далі <strong>Project settings</strong>, унизу в розділі <strong>Your apps</strong> значок <strong>&lt;/&gt;</strong> (це означає «сайт»). Придумайте назву, <strong>Firebase Hosting</strong> не вмикайте, і скопіюйте код, який зʼявиться.</li>
         <li>Вставте код у Codex разом із текстом нижче. Потім зробіть Commit і Push.</li>
@@ -257,11 +270,12 @@
     <section class="slide" id="seo" data-title="Щоб вас знаходили">
       <h2>Крок 8. Щоб вас знаходили в Google</h2>
       <p class="lead">Основне вже налаштовано в заготовці. Вам залишається перевірити тексти й повідомити Google про сайт.</p>
-      <div class="prompt"><p>Перевір, щоб мій сайт добре знаходили в Google і гарно показували, коли ним діляться в месенджері. Поясни простими словами, що змінив.</p></div>
+      <div class="prompt"><p>Перевір заголовок сторінки, опис, один H1, зрозумілі адреси, alt для фото, canonical, robots.txt і sitemap.xml. Створи унікальне зображення 1200 × 630 для поширення кожної сторінки й додай Open Graph та Twitter Card. Поясни зміни і перевір посилання.</p></div>
       <ol>
-        <li>Відкрийте <a href="https://search.google.com/search-console">Google Search Console</a> і увійдіть.</li>
+        <li>Відкрийте <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Google Search Console</a> і увійдіть.</li>
         <li>Виберіть <strong>URL prefix</strong> і впишіть адресу свого сайту.</li>
         <li>Google попросить підтвердити, що сайт ваш. Виберіть <strong>HTML file</strong>, завантажте файл і покладіть його в папку <code>site</code>. Зробіть Commit і Push, зачекайте кілька хвилин і натисніть <strong>Verify</strong>.</li>
+        <li>У Search Console відкрийте <strong>Sitemaps</strong>, надішліть <code>sitemap.xml</code>. У <strong>URL inspection</strong> перевірте головну сторінку й попросіть індексування.</li>
       </ol>
       <p class="note">У пошуку сайт зʼявиться не одразу, іноді через кілька тижнів.</p>
     </section>
@@ -272,7 +286,7 @@
         <li>Відкрийте сайт на телефоні. Чи все читається й натискається?</li>
         <li>Натисніть кожне посилання.</li>
         <li>Дайте телефон двом людям і попросіть щось знайти на сайті. Не підказуйте, просто дивіться.</li>
-        <li>Вставте адресу на <a href="https://pagespeed.web.dev">pagespeed.web.dev</a> і дочекайтеся оцінок.</li>
+        <li>Вставте адресу на <a href="https://pagespeed.web.dev" target="_blank" rel="noopener noreferrer">pagespeed.web.dev</a> і дочекайтеся оцінок.</li>
       </ul>
       <p>Зробіть знімок екрана з оцінками й покажіть Codex:</p>
       <div class="prompt"><p>Ось знімок з pagespeed.web.dev. Поясни простими словами, що варто покращити, і виправ найважливіше.</p></div>
@@ -292,6 +306,7 @@
     </section>
   </main>
 
+  <noscript><p class="nojs-note">Усі уроки доступні нижче. Для навігації між слайдами увімкніть JavaScript.</p></noscript>
   <nav class="controls" aria-label="Навігація слайдами">
     <button class="ds-btn ds-btn-outline" id="prev" type="button">Назад</button>
     <span id="counter" aria-live="polite"></span>

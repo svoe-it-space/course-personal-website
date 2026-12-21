@@ -75,3 +75,80 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
 
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Svoe's fox palette extends the existing Better Design components. */
+.ds {
+  --background: #fffaf2;
+  --foreground: #302824;
+  --card: #fff1df;
+  --popover: #fffaf2;
+  --primary: #b93b10;
+  --primary-foreground: #ffffff;
+  --primary-hover: #9e310d;
+  --primary-active: #87290a;
+  --primary-text: #a8340d;
+  --primary-wash: #fce3ce;
+  --primary-line: #eab28e;
+  --secondary: #f5e8d8;
+  --muted: #f5e8d8;
+  --muted-foreground: #6c584b;
+  --border: #e9d8c6;
+  --ring: #b93b10;
+  --accent: #fce3ce;
+  --accent-foreground: #302824;
+}
+.bar { background: var(--background); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .5rem; }
+.brand img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+.brand span { color: var(--foreground); }
+.progress { position: sticky; top: 4.5rem; z-index: 4; }
+.slide { padding: clamp(2rem, 5vw, 4rem) 0 7rem; }
+.ds .slide h2 { margin-bottom: 1.75rem; }
+.ds .slide h2::after { content: ""; display: block; width: 3rem; height: .25rem; border-radius: 1rem; background: #df4d10; margin-top: 1rem; }
+.ds .slide .lead { color: var(--foreground); }
+.ds .slide .done { padding: 1rem 1.25rem; background: #fce3ce; border-radius: var(--radius); color: #613011; }
+.ds .slide .note { padding: .75rem 1rem; border-inline-start: 3px solid #df4d10; background: #fff1df; border-radius: 0 var(--radius) var(--radius) 0; }
+.prompt { background: #fff; border-color: #e5cbb4; padding: 1.25rem; }
+.ds .slide .prompt p { font-family: var(--font-sans); font-size: 1rem; }
+.ds .slide .prompt p::before { content: "Запит до ШІ"; display: block; font-size: .875rem; font-weight: 700; color: var(--primary-text); margin-bottom: .75rem; }
+.ds .slide .ds-table th { color: var(--primary-text); }
+.ds .slide .ds-table td, .ds .slide .ds-table th { border-bottom: 1px solid var(--border); }
+.ds .cover { width: min(100% - 3rem, 76rem); }
+.js .slide.cover.active, html:not(.js) .slide.cover { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.ds .cover .eyebrow { color: var(--primary-text); font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+.ds .cover h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); margin-bottom: 1.5rem; }
+.ds .cover .address { color: var(--primary-text); font-size: 1rem; margin: 1.25rem 0 2rem; }
+.cover-art { width: 100%; object-fit: contain; aspect-ratio: 1.1; border-radius: 1.5rem; }
+.slide-art { width: min(100%, 27rem); display: block; border-radius: 1rem; margin: 1.5rem 0; }
+.cover-copy .ds-btn { min-height: 3rem; }
+.team { grid-template-columns: repeat(2, minmax(0, 18rem)); gap: 2rem; }
+.team img { border-radius: 1rem; background: #f5e8d8; }
+.controls { gap: clamp(.5rem, 3vw, 2rem); min-height: 4.5rem; z-index: 5; box-shadow: 0 -4px 20px #3028240a; }
+.controls .ds-btn { min-width: 7rem; }
+#toc a { padding: .75rem; border-radius: var(--radius); }
+#toc a[aria-current] { background: #fce3ce; color: #8f2c0b; }
+.nojs-note { margin: 1rem auto; padding: 1rem; }
+html:not(.js) .controls, html:not(.js) #menu-open { display: none; }
+@media (max-width: 700px) {
+  .bar { padding: .75rem 1rem; }
+  .progress { top: 4rem; }
+  .ds .cover { width: min(100% - 2rem, 52rem); }
+  .js .slide.cover.active, html:not(.js) .slide.cover { grid-template-columns: 1fr; gap: 1.5rem; }
+  .cover-art { max-height: 19rem; aspect-ratio: auto; }
+  .ds .cover h1 { font-size: clamp(2.35rem, 10vw, 3rem); }
+  .ds .slide p, .ds .slide li { font-size: 1rem; }
+  .team { gap: 1rem; }
+  .controls .ds-btn { min-width: 6rem; }
+}
+
+.cover-art { height: auto; aspect-ratio: 4 / 3; }
+html { scroll-padding-top: 5rem; }
+@media (max-width: 700px) {
+  .cover-art { max-height: none; }
+  .ds .cover .lead { font-size: 1.125rem; }
+  .ds .cover .address { margin-bottom: 1.5rem; }
+}
+.slide-art { height: auto; aspect-ratio: 4 / 3; }
+.ds .slide h2 { margin-bottom: 1.5rem; }
+.ds .bar #menu-open { font-size: .875rem; padding: .5rem .75rem; min-height: 2.75rem; }
+.ds .controls .ds-btn { padding-block: .5rem; }
+.ds .slide { padding-bottom: 6rem; }

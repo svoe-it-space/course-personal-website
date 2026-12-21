@@ -32,7 +32,7 @@ document.querySelectorAll('.prompt').forEach((box) => {
   box.append(button);
 });
 
-function show() {
+function show(moveFocus = false) {
   const found = slides.findIndex((s) => `#${s.id}` === location.hash);
   current = Math.max(found, 0);
   slides.forEach((s, i) => s.classList.toggle('active', i === current));
@@ -43,6 +43,11 @@ function show() {
   $('prev').disabled = current === 0;
   $('next').disabled = current === slides.length - 1;
   scrollTo(0, 0);
+  if (moveFocus) {
+    const title = slides[current].querySelector('h1, h2');
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }
 }
 
 function go(step) {
@@ -53,11 +58,14 @@ function go(step) {
 $('prev').addEventListener('click', () => go(-1));
 $('next').addEventListener('click', () => go(1));
 $('menu-open').addEventListener('click', () => menu.showModal());
-addEventListener('hashchange', show);
+addEventListener('hashchange', () => show(true));
 addEventListener('keydown', (e) => {
-  if (menu.open || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.key === 'ArrowRight' || e.key === 'PageDown') go(1);
-  if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(-1);
+  if (menu.open || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+      e.target.closest('button, a, input, textarea, select, [contenteditable]')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    go(e.key === 'ArrowRight' ? 1 : -1);
+  }
 });
 
 show();

@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   site:
-    uses: Svoe-IT-Space/workflows/.github/workflows/site.yml@main
+    uses: svoe-it-space/workflows/.github/workflows/site.yml@main

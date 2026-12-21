@@ -7,11 +7,11 @@ The course itself is the slide site in `index.html` (Ukrainian). Open it in a br
 
 | Path | What it is | Where it goes on GitHub |
 |---|---|---|
-| `index.html`, `assets/`, `.github/` | course site | `Svoe-IT-Space/course` |
-| `template/` | student starter site | `Svoe-IT-Space/template`, marked as template repository |
-| `org-workflows/` | shared checks and publishing | `Svoe-IT-Space/workflows`, public |
+| `index.html`, `assets/`, `.github/` | course site | `svoe-it-space/course` |
+| `template/` | student starter site | `svoe-it-space/template`, marked as template repository |
+| `org-workflows/` | shared checks and publishing | `svoe-it-space/workflows`, public |
 
-The organization is [Svoe-IT-Space](https://github.com/Svoe-IT-Space).
+The organization is [svoe-it-space](https://github.com/svoe-it-space).
 
 ## Organizer setup, once
 

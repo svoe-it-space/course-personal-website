@@ -1,0 +1,69 @@
+/* Layout for the slide deck. Colours, buttons and tables come from kit.css.
+   The kit fonts have no Cyrillic, so they are swapped here. */
+
+.ds {
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-serif: "Literata", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; font-family: var(--font-sans); }
+
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 4vw, 3rem); }
+.brand { font: 600 1.5rem/1 var(--font-serif); color: var(--foreground); text-decoration: none; }
+.progress { height: 3px; background: var(--border); }
+.progress span { display: block; height: 100%; width: 0; background: var(--primary); transition: width .2s; }
+
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.slide { width: min(100% - 2rem, 52rem); margin: 0 auto; padding: 2rem 0 7rem; }
+/* without JavaScript every slide stays visible */
+.js .slide { display: none; }
+.js .slide.active { display: block; animation: in .2s ease-out; }
+@keyframes in { from { opacity: 0; transform: translateY(8px); } }
+
+.ds .slide h1, .ds .slide h2 { font-family: var(--font-serif); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 1.5rem; }
+.ds .slide h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+.ds .slide h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+.ds .slide p, .ds .slide li, .ds .slide .ds-table { font-size: 1.125rem; line-height: 1.6; color: var(--foreground); }
+.ds .slide p { margin: 0 0 1rem; max-width: 65ch; }
+.ds .slide .lead { font-size: 1.25rem; color: var(--muted-foreground); }
+.ds .slide .note { color: var(--muted-foreground); }
+.ds .slide .done { font-weight: 700; margin-top: 1.5rem; }
+.slide ul, .slide ol { padding-left: 1.5rem; margin: 0 0 1.5rem; }
+.slide li { margin-bottom: .5rem; }
+.slide a:not(.ds-btn) { color: var(--foreground); text-decoration-color: var(--primary); text-underline-offset: 3px; }
+code { font: .9em var(--font-mono); background: var(--card); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+
+.cover { text-align: left; }
+.ds .cover .address { font-family: var(--font-mono); margin-bottom: 2rem; }
+
+.ds .slide .flow { list-style: none; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.ds .slide .flow li { background: var(--card); border: 1px solid var(--border); border-radius: .5rem; padding: 1rem; margin: 0; }
+.flow strong { display: block; }
+.ds .flow span { font-size: 1rem; color: var(--muted-foreground); }
+
+.prompt { background: var(--card); border: 1px solid var(--border); border-radius: .75rem; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+.ds .slide .prompt p { font-family: var(--font-mono); font-size: .95rem; margin-bottom: .75rem; }
+
+.table-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+.ds .slide .ds-table th, .ds .slide .ds-table td { text-align: left; padding: .75rem .75rem .75rem 0; }
+
+.controls { position: fixed; inset: auto 0 0; display: flex; justify-content: center; align-items: center; gap: 1.5rem; padding: .75rem; background: var(--background); border-top: 1px solid var(--border); }
+.controls .ds-btn { min-width: 7rem; min-height: 2.75rem; }
+.ds .controls .ds-btn:disabled { opacity: .4; cursor: default; }
+#counter { font-variant-numeric: tabular-nums; min-width: 4rem; text-align: center; }
+
+dialog { width: min(100% - 2rem, 28rem); max-height: 85dvh; border: 1px solid var(--border); border-radius: .75rem; background: var(--background); color: var(--foreground); padding: 1.25rem; }
+dialog::backdrop { background: rgb(0 0 0 / .4); }
+.menu-head { display: flex; justify-content: space-between; align-items: center; }
+.ds .menu-head h2 { margin: 0; }
+#toc { padding-left: 1.75rem; }
+#toc a { display: block; padding: .5rem 0; color: var(--foreground); text-decoration: none; }
+#toc a[aria-current] { font-weight: 700; }
+
+@media (max-width: 480px) {
+  .ds .slide .ds-table th, .ds .slide .ds-table td { font-size: .875rem; padding-right: .5rem; }
+}
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

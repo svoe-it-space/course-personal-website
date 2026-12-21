@@ -1,0 +1,6 @@
+body { margin: 0; font: 1.0625rem/1.6 system-ui, sans-serif; color: #222; background: #faf9f5; }
+main { width: min(100% - 2rem, 36rem); margin: 4rem auto; }
+label { display: block; margin-bottom: 1rem; }
+input, textarea { display: block; box-sizing: border-box; width: 100%; margin-top: .25rem; padding: .6rem; font: inherit; border: 1px solid #bbb; border-radius: 6px; }
+button { font: inherit; padding: .7rem 1.4rem; border: 0; border-radius: 6px; background: #222; color: #fff; cursor: pointer; }
+.trap { position: absolute; left: -9999px; }

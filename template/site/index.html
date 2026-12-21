@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ваше імʼя</title>
+  <meta name="description" content="Коротко про вас: чим займаєтесь і як звʼязатися.">
+  <link rel="canonical" href="__SITE_URL__/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ваше імʼя">
+  <meta property="og:description" content="Коротко про вас: чим займаєтесь і як звʼязатися.">
+  <meta property="og:url" content="__SITE_URL__/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Ваше імʼя</h1>
+    <p>Тут буде кілька слів про вас.</p>
+
+    <section id="contact" hidden>
+      <h2>Напишіть мені</h2>
+      <form id="contact-form">
+        <label>Імʼя <input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label>Повідомлення <textarea name="message" required maxlength="2000" rows="5"></textarea></label>
+        <label class="trap" aria-hidden="true">Не заповнюйте <input name="website" tabindex="-1" autocomplete="off"></label>
+        <p><small>Імʼя та email потрібні лише для відповіді вам.</small></p>
+        <button type="submit">Надіслати</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="js/contact.js"></script>
+</body>
+</html>

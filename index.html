@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Svoe: курс зі створення власного сайту з Codex</title>
+  <meta name="description" content="Покроковий курс: створіть особистий сайт із Codex, опублікуйте на GitHub Pages, додайте форму на Firebase, логотип, дизайн і SEO.">
+  <link rel="canonical" href="__SITE_URL__/">
+  <meta name="theme-color" content="#faf9f5">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Svoe">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Власний сайт, який справді ваш">
+  <meta property="og:description" content="Курс Svoe: Codex, GitHub Pages і Firebase. Від плану до опублікованого сайту.">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:image" content="__SITE_URL__/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Svoe: власний сайт, який справді ваш">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&amp;family=Manrope:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="assets/kit.css">
+  <link rel="stylesheet" href="assets/deck.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Svoe: курс зі створення власного сайту",
+  "description": "Створення особистого сайту з Codex, публікація на GitHub Pages і контактна форма на Firebase.",
+  "inLanguage": "uk",
+  "url": "__SITE_URL__/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Svoe",
+    "url": "__SITE_URL__/"
+  }
+}
+  </script>
+</head>
+<body class="ds">
+  <header class="bar">
+    <a class="brand" href="#start">Svoe</a>
+    <button class="ds-btn ds-btn-outline ds-btn-sm" id="menu-open" type="button" aria-haspopup="dialog">Зміст</button>
+  </header>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+  <main id="deck">
+
+    <section class="slide cover" id="start" data-title="Початок">
+      <h1>Власний сайт, який справді ваш</h1>
+      <p class="lead">Ви описуєте, Codex пише код, а сайт живе за вашою адресою.</p>
+      <p class="address">ваше-імʼя.домен-курсу</p>
+      <p><a class="ds-btn ds-btn-primary ds-btn-lg" href="#tools">Почати курс</a></p>
+    </section>
+
+    <section class="slide" id="tools" data-title="Інструменти">
+      <h2>Чим будемо користуватись</h2>
+      <div class="table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Інструмент</th><th>Навіщо</th><th>Вартість</th></tr></thead>
+          <tbody>
+            <tr><td>Codex у ChatGPT</td><td>пише й змінює код</td><td>ChatGPT Plus, $20 на місяць</td></tr>
+            <tr><td>GitHub</td><td>зберігає проєкт</td><td>безкоштовно</td></tr>
+            <tr><td>GitHub Pages</td><td>показує сайт людям</td><td>безкоштовно</td></tr>
+            <tr><td>Firebase</td><td>приймає повідомлення з форми</td><td>безкоштовний план Spark</td></tr>
+            <tr><td>Власний домен</td><td>коротка особиста адреса</td><td>платно, за бажанням</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">GitHub Pages не для інтернет-магазинів і платних онлайн-сервісів. Портфоліо чи сторінка про ваші послуги підходять.</p>
+    </section>
+
+    <section class="slide" id="accounts" data-title="Акаунти">
+      <h2>Крок 1. Акаунти й програми</h2>
+      <ol>
+        <li>Створіть акаунт на <a href="https://github.com/signup">github.com</a>. Імʼя користувача буде видно всім.</li>
+        <li>Увімкніть двофакторний вхід у налаштуваннях GitHub.</li>
+        <li>Оформіть ChatGPT Plus і встановіть застосунок Codex.</li>
+        <li>Встановіть <a href="https://desktop.github.com">GitHub Desktop</a> та увійдіть у нього.</li>
+        <li>Прийміть запрошення в організацію курсу з листа від GitHub.</li>
+      </ol>
+      <p class="done">Готово, коли ви бачите організацію курсу у своєму GitHub.</p>
+    </section>
+
+    <section class="slide" id="plan" data-title="План сайту">
+      <h2>Крок 2. Спочатку план</h2>
+      <p class="lead">Дайте відповіді на три запитання.</p>
+      <ol>
+        <li>Для кого сайт: роботодавці, клієнти, друзі, спільнота?</li>
+        <li>Що відвідувач має зробити: прочитати, написати вам, подивитися роботи?</li>
+        <li>Які розділи потрібні: про мене, проєкти, контакти?</li>
+      </ol>
+      <div class="prompt"><p>Допоможи скласти план особистого сайту. Постав мені по одному запитання: про мою аудиторію, мету та розділи. Наприкінці запиши план у файл PLAN.md.</p></div>
+      <p class="done">Готово, коли у проєкті є PLAN.md, з яким ви згодні.</p>
+    </section>
+
+    <section class="slide" id="publish" data-title="Перша публікація">
+      <h2>Крок 3. Сайт в інтернеті першого ж дня</h2>
+      <ol>
+        <li>Відкрийте шаблон курсу на GitHub і натисніть <strong>Use this template</strong>.</li>
+        <li>Власник: організація курсу. Назва: ваш псевдонім. Видимість: <strong>Public</strong>.</li>
+        <li>У <strong>Settings → Pages</strong> виберіть джерело <strong>GitHub Actions</strong>.</li>
+        <li>Там само впишіть свою адресу в поле <strong>Custom domain</strong>. DNS-запис додає організатор.</li>
+        <li>Відкрийте <strong>Actions → Publish → Run workflow</strong>. Перший червоний запуск можна ігнорувати.</li>
+        <li>Коли зʼявиться така можливість (сертифікат готується не одразу), увімкніть <strong>Enforce HTTPS</strong>.</li>
+        <li>Клонуйте репозиторій у GitHub Desktop і відкрийте папку в Codex.</li>
+      </ol>
+      <p class="done">Готово, коли за вашою адресою відкривається сторінка-шаблон.</p>
+    </section>
+
+    <section class="slide" id="ci" data-title="Автопублікація">
+      <h2>Автоматична перевірка й публікація</h2>
+      <p class="lead">Після кожного Push GitHub Actions робить усе сам. Це називають CI/CD.</p>
+      <ol class="flow">
+        <li><strong>Зміна</strong><span>Codex редагує, ви переглядаєте</span></li>
+        <li><strong>Push</strong><span>надсилаєте з GitHub Desktop</span></li>
+        <li><strong>Перевірка</strong><span>HTML, посилання, описи, секрети</span></li>
+        <li><strong>Публікація</strong><span>тільки якщо все пройшло</span></li>
+      </ol>
+      <p>Червоний хрестик у вкладці <strong>Actions</strong> означає, що стара версія сайту лишилась на місці. Відкрийте помилку, скопіюйте її в Codex і попросіть виправити.</p>
+      <div class="prompt"><p>Перевірка в GitHub Actions не пройшла. Ось текст помилки: [вставте]. Поясни простими словами, що не так, і виправ.</p></div>
+    </section>
+
+    <section class="slide" id="codex" data-title="Робота з Codex">
+      <h2>Як просити Codex</h2>
+      <ul>
+        <li>Одна зміна за раз.</li>
+        <li>Кажіть, <strong>що</strong> має бачити відвідувач, і <strong>де</strong>.</li>
+        <li>Перегляньте сайт на компʼютері, перш ніж надсилати.</li>
+        <li>Не сподобалось? Попросіть скасувати останню зміну.</li>
+      </ul>
+      <div class="prompt"><p>На головній сторінці під заголовком додай блок із трьома моїми проєктами. На телефоні картки мають стояти одна під одною. Запусти локальний перегляд, щоб я перевірив результат.</p></div>
+      <p class="note">Codex може помилятися. Ви відповідаєте за те, що опубліковано під вашим іменем.</p>
+    </section>
+
+    <section class="slide" id="content" data-title="Контент">
+      <h2>Крок 4. Тексти та фото</h2>
+      <ul>
+        <li>Перший екран: хто ви, чим корисні, як звʼязатися.</li>
+        <li>Проєкти: задача, що зробили ви, результат.</li>
+        <li>Фото: лише свої або з дозволеною ліцензією.</li>
+        <li>Зображення стискайте до 300 КБ і додавайте текстовий опис (alt).</li>
+      </ul>
+      <div class="prompt"><p>Ось мої нотатки про себе: [вставте]. Напиши короткі тексти для розділів із PLAN.md. Нічого не вигадуй: якщо чогось бракує, запитай мене.</p></div>
+      <p class="done">Готово, коли друг за 10 секунд може сказати, хто ви.</p>
+    </section>
+
+    <section class="slide" id="logo" data-title="Логотип">
+      <h2>Крок 5. Логотип</h2>
+      <ul>
+        <li>Почніть з простого: імʼя гарним шрифтом уже є логотипом.</li>
+        <li>Згенеруйте кілька ідей у ChatGPT і виберіть одну форму.</li>
+        <li>Попросіть Codex перемалювати її у SVG та зробити значок вкладки (favicon).</li>
+      </ul>
+      <div class="prompt"><p>Запропонуй 4 прості ідеї логотипа для імені [імʼя], сфера: [сфера]. Один колір, без дрібних деталей, читається у розмірі 32 пікселі.</p></div>
+      <p class="note">Не копіюйте чужі знаки й персонажів.</p>
+    </section>
+
+    <section class="slide" id="design" data-title="Дизайн">
+      <h2>Крок 6. Дизайн</h2>
+      <p class="lead">Один акцентний колір, один-два шрифти з кирилицею, багато повітря.</p>
+      <ol>
+        <li>Встановіть плагін <a href="https://better-design.com/mcp/install/codex">Better Design для Codex</a>. Є безкоштовний рівень із лімітом.</li>
+        <li>Виберіть дизайн-систему разом із Codex.</li>
+        <li>Перевірте вузький екран телефона.</li>
+      </ol>
+      <div class="prompt"><p>Використай Better Design: запропонуй 3 напрямки дизайну для мого сайту за PLAN.md і поясни різницю. Після мого вибору онови стилі, не змінюючи тексти.</p></div>
+    </section>
+
+    <section class="slide" id="firebase" data-title="Firebase: форма">
+      <h2>Крок 7. Контактна форма на Firebase</h2>
+      <p class="lead">GitHub Pages віддає лише файли, тому повідомлення зберігаємо у Firebase.</p>
+      <ol>
+        <li>На <a href="https://console.firebase.google.com">console.firebase.google.com</a> створіть проєкт. Залиште план <strong>Spark</strong>.</li>
+        <li>Створіть базу <strong>Firestore</strong> у режимі <strong>production</strong>, регіон у Європі.</li>
+        <li>Додайте вебзастосунок і скопіюйте <strong>firebaseConfig</strong>.</li>
+        <li>Скопіюйте лише значення всередині <code>{ }</code> у вже наявний блок у файлі <code>site/js/firebase-config.js</code>. Інші рядки з консолі не копіюйте.</li>
+        <li>У <strong>Firestore → Rules</strong> вставте вміст файлу <code>firestore.rules</code> і натисніть <strong>Publish</strong>.</li>
+        <li>Зробіть Push і надішліть тестове повідомлення.</li>
+      </ol>
+      <p class="done">Готово, коли тестове повідомлення зʼявилось у консолі Firebase, у колекції messages.</p>
+      <p class="note">Листи на пошту безкоштовний план сам не надсилає: заглядайте в консоль.</p>
+    </section>
+
+    <section class="slide" id="security" data-title="Firebase: безпека">
+      <h2>Правила бази: обовʼязково</h2>
+      <p class="lead">firebaseConfig видно всім, і це нормально. Дані захищають правила.</p>
+      <ol>
+        <li>Правила, які ви опублікували на попередньому кроці, дозволяють лише додати повідомлення. Читати їх з сайту не можна.</li>
+        <li>Проти спаму: приховане поле вже є у формі. Якщо спам лишиться, увімкніть <strong>App Check</strong>.</li>
+      </ol>
+      <p class="note">Ніколи не залишайте правило <code>allow read, write: if true</code>. Паролі та секретні ключі не кладіть у репозиторій.</p>
+    </section>
+
+    <section class="slide" id="seo" data-title="SEO">
+      <h2>Крок 8. Щоб вас знаходили (SEO)</h2>
+      <ul>
+        <li>Свій заголовок і опис на кожній сторінці.</li>
+        <li>Один головний заголовок h1 з вашим іменем чи справою.</li>
+        <li>robots.txt уже є в шаблоні, а sitemap.xml створюється під час публікації.</li>
+        <li>Картинка для попереднього перегляду посилання (Open Graph).</li>
+        <li>Додайте сайт у <a href="https://search.google.com/search-console">Google Search Console</a>.</li>
+      </ul>
+      <div class="prompt"><p>Перевір SEO сайту: заголовки, описи, h1, alt, Open Graph. Перевір canonical на кожній сторінці. Покажи список змін.</p></div>
+    </section>
+
+    <section class="slide" id="quality" data-title="Якість">
+      <h2>Крок 9. Перевірка якості</h2>
+      <ul>
+        <li>Відкрийте сайт на справжньому телефоні.</li>
+        <li>Пройдіть його лише клавіатурою: Tab та Enter.</li>
+        <li>Запустіть Lighthouse у Chrome: F12, вкладка Lighthouse.</li>
+        <li>Попросіть двох людей щось знайти на сайті й мовчки спостерігайте.</li>
+      </ul>
+      <div class="prompt"><p>Ось звіт Lighthouse: [вставте]. Виправ проблеми доступності та швидкості, починаючи з найважливіших.</p></div>
+      <p class="done">Готово, коли у кожному розділі Lighthouse щонайменше 90.</p>
+    </section>
+
+    <section class="slide" id="privacy" data-title="Приватність">
+      <h2>Відвідувачі та приватність</h2>
+      <ul>
+        <li>Репозиторій публічний: усе в ньому бачить кожен, зокрема стару історію.</li>
+        <li>Не публікуйте домашню адресу, документи, чужі дані.</li>
+        <li>Біля форми напишіть, навіщо вам імʼя та email.</li>
+        <li>Статистика відвідувань за бажанням. Якщо сервіс ставить cookie, питайте згоду.</li>
+      </ul>
+    </section>
+
+    <section class="slide" id="domain" data-title="Власний домен">
+      <h2>Свій домен, за бажанням</h2>
+      <ol>
+        <li>Купіть домен у реєстратора. Зверніть увагу на ціну продовження.</li>
+        <li>Додайте DNS-записи за <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site">інструкцією GitHub Pages</a>.</li>
+        <li>Замініть адресу в <strong>Settings → Pages</strong> і ввімкніть <strong>Enforce HTTPS</strong>.</li>
+        <li>Запустіть <strong>Actions → Publish</strong> ще раз і додайте нову адресу в Search Console.</li>
+      </ol>
+    </section>
+
+    <section class="slide" id="finish" data-title="Після курсу">
+      <h2>Фініш і що далі</h2>
+      <ul>
+        <li>Сайт відкривається за адресою, гарно виглядає на телефоні.</li>
+        <li>Форма працює, правила Firestore опубліковані.</li>
+        <li>Раз на місяць оновлюйте проєкти й перевіряйте посилання.</li>
+        <li>Хочете забрати сайт? Попросіть організатора передати репозиторій у ваш акаунт, тоді підключіть свій домен.</li>
+      </ul>
+      <p class="note">Правила піддомену курсу: без незаконного, образливого чи оманливого. Організатор може вимкнути сайт, що порушує правила.</p>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Навігація слайдами">
+    <button class="ds-btn ds-btn-outline" id="prev" type="button">Назад</button>
+    <span id="counter" aria-live="polite"></span>
+    <button class="ds-btn ds-btn-primary" id="next" type="button">Далі</button>
+  </nav>
+
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="menu-head">
+      <h2 id="menu-title">Зміст</h2>
+      <form method="dialog"><button class="ds-btn ds-btn-ghost ds-btn-sm">Закрити</button></form>
+    </div>
+    <ol id="toc"></ol>
+  </dialog>
+
+  <script src="assets/deck.js"></script>
+</body>
+</html>

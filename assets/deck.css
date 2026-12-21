@@ -152,3 +152,148 @@ html { scroll-padding-top: 5rem; }
 .ds .bar #menu-open { font-size: .875rem; padding: .5rem .75rem; min-height: 2.75rem; }
 .ds .controls .ds-btn { padding-block: .5rem; }
 .ds .slide { padding-bottom: 6rem; }
+/* Presentation layout: the header and footer take their own space, and the
+   deck paginates lesson content into the remaining visible viewport. */
+html.js, html.js body { height: 100%; overflow: hidden; }
+.js body.ds {
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 3px minmax(0, 1fr) auto;
+}
+.js .bar, .js .progress, .js .controls { position: relative; inset: auto; }
+.js .bar { padding-top: max(.5rem, env(safe-area-inset-top)); padding-bottom: .5rem; }
+.js .controls { padding-bottom: max(.5rem, env(safe-area-inset-bottom)); min-height: 3.75rem; }
+.js #deck { min-height: 0; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+.js .ds .slide { padding: 1rem 0; margin: 0 auto; max-height: 100%; }
+.js .slide { display: none; }
+.js .slide.active { display: block; }
+.js .slide.measuring {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  visibility: hidden;
+  max-height: none;
+  animation: none;
+}
+.js .slide.active.oversized { overflow-y: auto; }
+.js .ds .slide p, .js .ds .slide li, .js .ds .slide td { overflow-wrap: anywhere; }
+.js .ds .slide h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); margin-bottom: 1rem; }
+.js .ds .slide h2::after { margin-top: .5rem; }
+.js .ds .slide h3 { margin: .75rem 0 .5rem; }
+.js .ds .slide p { margin-bottom: .75rem; }
+.js .ds .slide :is(ul, ol) { margin-bottom: .75rem; }
+.js .ds .slide .done { margin-top: .75rem; }
+.js .ds .slide .prompt { margin: .75rem 0; padding: .875rem 1rem; }
+.js .ds .slide .prompt p::before { margin-bottom: .5rem; }
+.js .ds .slide .table-wrap { margin-bottom: .75rem; overflow: visible; }
+.js .ds .slide .ds-table { table-layout: fixed; width: 100%; white-space: normal; }
+.js .ds .slide .ds-table th, .js .ds .slide .ds-table td { white-space: normal; overflow-wrap: anywhere; padding: .5rem .5rem .5rem 0; }
+.js .ds .slide-art { width: min(100%, 21rem); max-height: 25vh; object-fit: contain; margin: 0 0 .75rem; }
+.js .slide.cover.active, .js .slide.cover.measuring { display: grid; }
+.js .cover-art { max-height: 50vh; object-fit: contain; }
+.js .cover-copy > :last-child, .js .slide > :last-child { margin-bottom: 0; }
+.js .slide h1:focus, .js .slide h2:focus { outline: none; }
+
+@media (max-width: 700px) {
+  .js .bar { padding-inline: 1rem; }
+  .js .brand { font-size: 1.25rem; }
+  .js .brand img { width: 2rem; height: 2rem; }
+  .js .ds .bar #menu-open { min-height: 2.5rem; }
+  .js .controls { padding-block: .5rem max(.5rem, env(safe-area-inset-bottom)); }
+  .js .controls .ds-btn { min-width: 5.5rem; }
+  .js .ds .slide { width: calc(100% - 2rem); padding-block: .75rem; }
+  .js .ds .slide p, .js .ds .slide li { font-size: 1rem; line-height: 1.45; }
+  .js .ds .slide .lead { font-size: 1.0625rem; }
+  .js .ds .slide h2 { font-size: 1.5rem; }
+  .js .ds .slide h3 { font-size: 1.0625rem; }
+  .js .ds .slide .note, .js .ds .slide .done { padding: .625rem .75rem; }
+  .js .ds .slide .prompt { padding: .75rem; }
+  .js .ds .slide .prompt p { font-size: .9375rem; line-height: 1.45; }
+  .js .ds .slide .prompt .ds-btn { min-height: 2.5rem; }
+  .js .ds .slide .ds-table th, .js .ds .slide .ds-table td { font-size: .875rem; line-height: 1.35; }
+  .js .slide.cover.active, .js .slide.cover.measuring { gap: .75rem; align-items: center; }
+  .js .ds .cover h1 { font-size: clamp(1.875rem, 8vw, 2.75rem); line-height: 1.1; margin-bottom: .75rem; text-wrap: balance; }
+  .js .ds .cover .eyebrow { font-size: .875rem; margin-bottom: .5rem; }
+  .js .ds .cover .address { margin: .5rem 0 .75rem; }
+  .js .cover-art { width: auto; max-width: 100%; height: min(28dvh, 15rem); justify-self: center; border-radius: 1rem; }
+  .js .team { margin-bottom: 1rem; gap: 1rem; }
+  .js .team img { max-height: min(32dvh, 13rem); }
+  .js .ds .team figcaption { font-size: .875rem; }
+}
+@media (max-height: 650px) and (max-width: 700px) {
+  .js .cover-art { height: min(24dvh, 10rem); }
+  .js .ds .cover h1 { font-size: 1.875rem; }
+  .js .ds .cover .lead { font-size: 1rem; }
+  .js .cover-copy .ds-btn { min-height: 2.75rem; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .js .bar { padding-block: .25rem; }
+  .js .brand img { width: 1.75rem; height: 1.75rem; }
+  .js .controls { min-height: 3rem; padding-block: .25rem; }
+  .js .ds .slide { padding-block: .5rem; }
+  .js .ds .slide h2 { font-size: 1.25rem; margin-bottom: .5rem; }
+  .js .ds .slide h2::after { margin-top: .25rem; }
+  .js .ds .slide p, .js .ds .slide li { font-size: .9375rem; line-height: 1.35; margin-bottom: .5rem; }
+  .js .ds .slide .lead { font-size: 1rem; }
+  .js .ds .slide .prompt { padding: .5rem .75rem; margin: .5rem 0; }
+  .js .ds .slide .prompt p { margin-bottom: .375rem; }
+  .js .ds .slide .prompt p::before { margin-bottom: .25rem; }
+  .js .ds .slide .prompt .ds-btn { min-height: 2rem; }
+  .js .slide.cover.active, .js .slide.cover.measuring { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem; }
+  .js .ds .cover h1 { font-size: 1.5rem; margin-bottom: .5rem; }
+  .js .ds .cover .eyebrow { margin-bottom: .25rem; }
+  .js .ds .cover .address { margin: .25rem 0 .5rem; font-size: .875rem; }
+  .js .cover-art { height: min(45dvh, 12rem); max-height: none; width: auto; justify-self: center; }
+  .js .team img { max-height: 23dvh; width: auto; max-width: 100%; }
+}
+/* The smallest portrait viewport reserves room for the cover action and artwork. */
+@media (max-height: 650px) and (max-width: 700px) and (orientation: portrait) {
+  .js .cover-art { height: clamp(4.5rem, calc(100dvh - 470px), 10rem); }
+}
+@media (max-height: 520px) and (orientation: portrait) {
+  .js .ds .cover h1 { font-size: 1.5rem; margin-bottom: .5rem; }
+  .js .ds .cover .eyebrow { margin-bottom: .25rem; }
+  .js .ds .cover .address { margin: .25rem 0 .5rem; font-size: .875rem; }
+  .js .slide.cover.active, .js .slide.cover.measuring { gap: .5rem; }
+  .js .cover-art { height: 3.5rem; }
+}
+@media (min-width: 701px) and (min-height: 481px) {
+  .js .slide.cover.measuring { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+}
+.js .slide.active { animation: none; }
+@media (max-height: 520px) and (orientation: portrait) {
+  .js .ds .slide { padding-block: .5rem; }
+  .js .ds .slide h2 { font-size: 1.25rem; margin-bottom: .5rem; }
+  .js .ds .slide h2::after { margin-top: .25rem; }
+  .js .ds .slide p, .js .ds .slide li { line-height: 1.35; margin-bottom: .5rem; }
+  .js .ds .slide .note, .js .ds .slide .done { padding: .5rem .625rem; }
+  .js .ds .slide .prompt { padding: .5rem; margin: .5rem 0; }
+  .js .ds .slide .prompt p { font-size: .875rem; line-height: 1.35; margin-bottom: .5rem; }
+  .js .ds .slide .prompt p::before { margin-bottom: .25rem; }
+}
+.js #menu[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: min(85dvh, 34rem);
+  gap: .5rem;
+  padding: 1rem;
+  overflow: hidden;
+}
+.js #toc { padding-left: 1.75rem; margin: 0; overflow: hidden; min-height: 0; }
+.js #toc li[hidden] { display: none; }
+.js #toc a { padding: .5rem .625rem; min-height: 2.5rem; display: flex; align-items: center; font-size: .9375rem; line-height: 1.35; }
+.toc-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.toc-controls button { min-height: 2.75rem; }
+#toc-counter { font-size: .875rem; font-variant-numeric: tabular-nums; }
+@media (max-height: 480px) {
+  .js #menu[open] { padding: .75rem; gap: .25rem; }
+  .js #toc a { min-height: 2rem; padding: .375rem .5rem; font-size: .875rem; }
+  .toc-controls button { min-height: 2rem; }
+}
+.js .controls { box-shadow: none; gap: 1rem; }
+.js .bar .brand, .js .ds .bar #menu-open { min-height: 2.75rem; }
+.js .cover-copy .ds-btn { padding-inline: 1.5rem; }
+.js #toc a, .js .toc-controls button { min-height: 2.75rem; }

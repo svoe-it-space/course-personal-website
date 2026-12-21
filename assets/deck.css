@@ -71,5 +71,7 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
 .ds .team figcaption { margin-top: .75rem; color: var(--muted-foreground); }
 .ds .team strong { display: block; color: var(--foreground); }
 
+.ds .slide h3 { font-size: 1.2rem; margin: 1.5rem 0 .5rem; }
+
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -65,5 +65,11 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
   .ds .slide .ds-table th, .ds .slide .ds-table td { font-size: .875rem; padding-right: .5rem; }
 }
 
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: 1.5rem; margin-bottom: 1.5rem; }
+.team figure { margin: 0; }
+.team img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .75rem; }
+.ds .team figcaption { margin-top: .75rem; color: var(--muted-foreground); }
+.ds .team strong { display: block; color: var(--foreground); }
+
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

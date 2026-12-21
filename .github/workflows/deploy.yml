@@ -1,4 +1,4 @@
-name: Publish the course site
+name: Публікація курсу
 on:
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
         id: pages
-      - name: Collect files and fill in the site address
+      - name: Зібрати файли та вписати адресу сайту
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |

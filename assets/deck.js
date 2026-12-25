@@ -10,11 +10,45 @@ let tocPage = 0;
 
 document.documentElement.classList.add('js');
 
+// Progress lives only in this browser. Private windows may forbid storage,
+// and then the course simply works without it.
+const storage = {
+  read(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(`svoe-course-${key}`)) ?? fallback; } catch { return fallback; }
+  },
+  write(key, value) {
+    try { localStorage.setItem(`svoe-course-${key}`, JSON.stringify(value)); } catch { /* storage is off */ }
+  }
+};
+const finished = new Set(storage.read('finished', []));
+const lastPlace = storage.read('place', '');
+const lastLesson = lessons.find((lesson) => lesson.id === String(lastPlace).split('~')[0]);
+if (lastLesson && !lastLesson.classList.contains('cover')) {
+  const link = lessons[0].querySelector('#start-link');
+  link.href = `#${lastPlace}`;
+  link.textContent = 'Продовжити';
+  link.title = lastLesson.dataset.title;
+}
+
+function paintFinished() {
+  document.querySelectorAll('.done-toggle').forEach((button) => {
+    const done = finished.has(button.dataset.lesson);
+    button.setAttribute('aria-pressed', done);
+    button.textContent = done ? '✓ Зроблено' : 'Позначити';
+  });
+  [...$('toc').querySelectorAll('a')].forEach((link) => {
+    const done = finished.has(link.hash.slice(1));
+    link.classList.toggle('finished', done);
+    link.querySelector('.finished-mark').textContent = done ? ' ✓ зроблено' : '';
+  });
+}
+
 lessons.forEach((lesson) => {
   const item = document.createElement('li');
   const link = document.createElement('a');
   link.href = `#${lesson.id}`;
   link.textContent = lesson.dataset.title;
+  link.insertAdjacentHTML('beforeend', '<span class="finished-mark"></span>');
   link.addEventListener('click', () => menu.close());
   item.append(link);
   $('toc').append(item);
@@ -28,6 +62,27 @@ lessons.forEach((lesson) => lesson.querySelectorAll('.prompt').forEach((box) => 
   button.textContent = 'Копіювати запит';
   box.append(button);
 }));
+
+// Same for the "done" marks: one per step that has a finish line.
+lessons.forEach((lesson) => {
+  const line = lesson.querySelector('.done');
+  if (!line) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'ds-btn ds-btn-outline ds-btn-sm done-toggle';
+  button.dataset.lesson = lesson.id;
+  button.textContent = 'Позначити';
+  line.append(' ', button);
+});
+
+deck.addEventListener('click', (event) => {
+  const button = event.target.closest('.done-toggle');
+  if (!button) return;
+  const id = button.dataset.lesson;
+  if (!finished.delete(id)) finished.add(id);
+  storage.write('finished', [...finished]);
+  paintFinished();
+});
 
 deck.addEventListener('click', async (event) => {
   const button = event.target.closest('.prompt button');
@@ -153,6 +208,7 @@ function paginate() {
     });
     page.classList.remove('measuring');
   });
+  paintFinished();
 }
 
 function show(moveFocus = false) {
@@ -164,6 +220,7 @@ function show(moveFocus = false) {
   current = found === -1 ? Math.max(matchingLesson, 0) : found;
   const active = slides[current];
   slides.forEach((slide, index) => slide.classList.toggle('active', index === current));
+  if (current > 0) storage.write('place', active.id);
   [...$('toc').querySelectorAll('a')].forEach((link) =>
     link.hash === `#${active.dataset.lesson}` ? link.setAttribute('aria-current', 'page') : link.removeAttribute('aria-current'));
   $('counter').textContent = `${current + 1} / ${slides.length}`;

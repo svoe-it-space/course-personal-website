@@ -11,6 +11,7 @@ https://course-personal-website.svoeit.space/
 | [course-personal-website](https://github.com/svoe-it-space/course-personal-website) | цей курс |
 | [template-personal-website](https://github.com/svoe-it-space/template-personal-website) | стартовий сайт, який учасники копіюють скільки завгодно разів |
 | [workflows](https://github.com/svoe-it-space/workflows) | спільні перевірки та публікація для всіх сайтів |
+| [demo](https://github.com/svoe-it-space/demo) | приклад готового сайту на demo.svoeit.space |
 | [svoe-it-space.github.io](https://github.com/svoe-it-space/svoe-it-space.github.io) | головна сторінка svoeit.space зі списком курсів |
 
 Новий курс: ще один репозиторій `course-...` і посилання на головній сторінці.
@@ -45,7 +46,7 @@ https://course-personal-website.svoeit.space/
 
 - Менторка: Вікторія Кшемінська.
 - Технічна підтримка: Денис Гончар.
-- Головну сторінку svoeit.space робить Вікторія; зараз там тимчасова сторінка.
+- Запис на курс і питання: ceo@webart.work.
 
 ## SEO
 

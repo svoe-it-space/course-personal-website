@@ -46,7 +46,7 @@ https://course-personal-website.svoeit.space/
 
 - Менторка: Вікторія Кшемінська.
 - Технічна підтримка: Денис Гончар.
-- Запис на курс і питання: ceo@webart.work.
+- Запис на курс: форма на https://svoeit.space/#signup. Питання: ceo@webart.work.
 
 ## SEO
 
